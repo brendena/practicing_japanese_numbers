@@ -1,4 +1,4 @@
-# Japanese Number Listening Practice
+# [Japanese Number Listening Practice](https://brendena.github.io/practicing_japanese_numbers/)
 
 The computer says a Japanese number out loud and you type what you heard. It covers plain numbers,
 money, phone numbers, clock times, dates, and the common counters (本, 匹, 人, 日, 月, 歳…),
