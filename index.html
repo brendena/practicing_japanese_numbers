@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japanese Number Listening Practice</title>
+  <meta name="description" content="Listen to Japanese numbers and counters, then type what you hear.">
+  <meta name="theme-color" content="#c8402e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="数 Numbers">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" lang="ja">数</span>
+      <div>
+        <h1>Japanese Number Listening</h1>
+        <p>Listen, then type the number you hear</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <a href="#practice" class="tab" data-view="practice">Practice</a>
+      <a href="#reference" class="tab" data-view="reference">Reference</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Practice -->
+    <section id="view-practice" class="view">
+      <div class="layout">
+        <div class="col-main">
+          <div class="stats" aria-label="Score">
+            <div class="stat"><span class="stat-value" id="statStreak">0</span><span class="stat-label">Streak</span></div>
+            <div class="stat"><span class="stat-value" id="statBest">0</span><span class="stat-label">Best streak</span></div>
+            <div class="stat"><span class="stat-value" id="statCorrect">0</span><span class="stat-label">Correct</span></div>
+            <div class="stat"><span class="stat-value" id="statAccuracy">–</span><span class="stat-label">First-try accuracy</span></div>
+          </div>
+
+          <div class="card practice-card" id="practiceCard">
+            <div id="voiceNotice" class="notice" hidden></div>
+            <div class="prompt-type" id="promptType">&nbsp;</div>
+
+            <button id="playBtn" class="play-btn" type="button" aria-label="Start">
+              <svg class="icon-start" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+              <svg class="icon-speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave wave-1" d="M15 9a4 4 0 0 1 0 6" fill="none" stroke-width="2" stroke-linecap="round"/><path class="wave wave-2" d="M17.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <p class="play-caption" id="playCaption">Press Start to hear your first number</p>
+
+            <form id="answerForm" class="answer-row" autocomplete="off">
+              <input id="answerInput" class="answer-input" type="text" inputmode="numeric" placeholder="Type the number you hear" spellcheck="false" disabled aria-label="Your answer">
+              <button id="answerBtn" class="btn btn-primary" type="submit" disabled>Answer</button>
+            </form>
+
+            <div class="actions">
+              <button id="slowBtn" class="btn" type="button" disabled>Slow replay <kbd>S</kbd></button>
+              <button id="revealBtn" class="btn" type="button" disabled>Reveal <kbd>Q</kbd></button>
+            </div>
+
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+          </div>
+
+          <p class="tip">
+            <kbd>R</kbd> replay · <kbd>S</kbd> slow replay · <kbd>Q</kbd> reveal · <kbd>Enter</kbd> answer / next ·
+            typing shortcuts: <code>k</code> = 000, <code>m</code> = 0000 (万), e.g. <code>35m</code> = 350,000
+          </p>
+        </div>
+
+        <aside class="col-side">
+          <div class="card settings">
+            <h2>What to practice</h2>
+            <p class="hint">Pick one or more. Each question uses a random one of your picks.</p>
+            <div id="typeGroups"></div>
+
+            <h2>Ranges</h2>
+            <div class="range-block">
+              <label class="range-label" for="numMin">Numbers &amp; money</label>
+              <div class="range-row">
+                <input id="numMin" class="range-input" type="text" inputmode="numeric" aria-label="Number range minimum">
+                <span>to</span>
+                <input id="numMax" class="range-input" type="text" inputmode="numeric" aria-label="Number range maximum">
+              </div>
+              <div class="presets" id="numPresets"></div>
+            </div>
+            <div class="range-block">
+              <label class="range-label" for="ctrMin">Counters</label>
+              <div class="range-row">
+                <input id="ctrMin" class="range-input" type="text" inputmode="numeric" aria-label="Counter range minimum">
+                <span>to</span>
+                <input id="ctrMax" class="range-input" type="text" inputmode="numeric" aria-label="Counter range maximum">
+              </div>
+              <div class="presets" id="ctrPresets"></div>
+              <p class="hint">Most of the irregular sounds happen from 1 to 10. Months, days of the month, つ, o'clock, clock times, dates and phone numbers use their natural ranges.</p>
+            </div>
+
+            <h2>Voice</h2>
+            <select id="voiceSelect" aria-label="Voice"></select>
+            <div class="speed-row">
+              <label for="rateInput">Speed</label>
+              <input id="rateInput" type="range" min="0.5" max="1.5" step="0.05">
+              <span id="rateValue"></span>
+              <button id="testVoiceBtn" class="btn btn-small" type="button">Test</button>
+            </div>
+
+            <h2>Options</h2>
+            <label class="check"><input type="checkbox" id="optAutoNext"> Go to the next number automatically after a correct answer</label>
+            <label class="check"><input type="checkbox" id="optShowType"> Show the counter before I answer</label>
+            <label class="check"><input type="checkbox" id="optReplayWrong"> Replay automatically after a wrong answer</label>
+          </div>
+
+          <details class="card progress">
+            <summary>Progress by type</summary>
+            <div id="progressBody"></div>
+            <button id="resetStatsBtn" class="btn btn-small" type="button">Reset progress</button>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Reference -->
+    <section id="view-reference" class="view" hidden>
+      <div class="ref-intro card">
+        <h2>Reference</h2>
+        <p>Click any row to hear it. <span class="irregular-swatch">Highlighted</span> rows are irregular: the sound changes from what you'd expect by just adding the counter.</p>
+        <p class="hint">Common patterns: counters starting with <b>h</b> (本, 匹, 杯, 分) become <b>p</b> after 1, 6, 8, 10 (いっぽん) and <b>b</b> or <b>p</b> after 3 (さんぼん, さんぷん).
+          Counters starting with <b>k</b>, <b>s</b> or <b>t</b> get a small っ after 1, 8 and 10 (いっこ, はっさい), and k-counters after 6 too (ろっこ).</p>
+        <div class="ref-nav" id="refNav" aria-label="Jump to"></div>
+      </div>
+      <div id="refGroups"></div>
+    </section>
+  </main>
+
+  <script src="japanese.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
